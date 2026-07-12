@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do you still love your sister? 🐼</title>
+<style>
+  :root{
+    --pink-light:#ffe1ec;
+    --pink:#ffb3c6;
+    --pink-deep:#ff6b9d;
+    --red:#ff4d6d;
+    --red-deep:#e01e4f;
+    --cream:#fff5f7;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    width:100%;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 15% 20%, var(--pink-light), transparent 45%),
+      radial-gradient(circle at 85% 15%, var(--pink), transparent 40%),
+      radial-gradient(circle at 50% 90%, var(--red), transparent 55%),
+      linear-gradient(135deg, var(--pink-light), var(--pink) 60%, var(--pink-deep));
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    position:relative;
+  }
+
+  .floating-heart{
+    position:fixed;
+    top:-10%;
+    font-size:24px;
+    opacity:0.55;
+    animation: fall linear infinite;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+  }
+
+  @keyframes fall{
+    to{ transform: translateY(115vh) rotate(360deg); }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    text-align:center;
+  }
+
+  h1{
+    color:var(--red-deep);
+    font-size:clamp(28px, 5vw, 46px);
+    text-shadow: 0 2px 12px rgba(255,255,255,0.7);
+    margin:0 0 8px 0;
+    letter-spacing:0.5px;
+  }
+
+  .subtitle{
+    color:#b5355f;
+    font-size:16px;
+    margin-bottom:28px;
+    opacity:0.85;
+  }
+
+  .pandas{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:6px;
+    margin-bottom:20px;
+    height:120px;
+  }
+
+  .panda{
+    font-size:72px;
+    animation: sway 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 6px 10px rgba(224,30,79,0.25));
+  }
+  .panda.small{ font-size:52px; align-self:flex-end; margin-bottom:4px; }
+  .panda:nth-child(1){ animation-delay:0s; }
+  .panda:nth-child(2){ animation-delay:0.3s; }
+  .panda:nth-child(3){ animation-delay:0.6s; }
+
+  @keyframes sway{
+    0%,100%{ transform: rotate(-4deg); }
+    50%{ transform: rotate(4deg); }
+  }
+
+  .heart-between{
+    font-size:28px;
+    align-self:center;
+    animation: pulse 1.1s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.3); }
+  }
+
+  .button-area{
+    position:relative;
+    display:flex;
+    gap:24px;
+    align-items:center;
+    justify-content:center;
+    min-height:90px;
+    width:100%;
+    max-width:420px;
+  }
+
+  button{
+    border:none;
+    border-radius:50px;
+    padding:16px 38px;
+    font-size:20px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:inherit;
+  }
+
+  #yes-btn{
+    background: linear-gradient(135deg, var(--pink-deep), var(--red));
+    color:white;
+    box-shadow: 0 0 20px rgba(255,77,109,0.6), 0 0 40px rgba(255,107,157,0.4);
+    animation: glow 1.3s ease-in-out infinite alternate;
+    transition: transform 0.15s ease;
+  }
+
+  #yes-btn:hover{ transform: scale(1.08); }
+
+  @keyframes glow{
+    from{ box-shadow: 0 0 15px rgba(255,77,109,0.5), 0 0 30px rgba(255,107,157,0.35); }
+    to{ box-shadow: 0 0 30px rgba(255,77,109,0.9), 0 0 55px rgba(255,107,157,0.6); }
+  }
+
+  #no-btn{
+    background: white;
+    color: var(--red-deep);
+    border: 2px solid var(--red);
+    position: fixed;
+    transition: top 0.25s ease, left 0.25s ease;
+    z-index: 5;
+  }
+
+  .note{
+    margin-top:26px;
+    color:#b5355f;
+    font-size:13px;
+    opacity:0.7;
+  }
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(224,30,79,0.35);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    backdrop-filter: blur(3px);
+  }
+  .modal-overlay.show{ display:flex; }
+
+  .modal{
+    background:white;
+    border-radius:28px;
+    padding:36px 30px;
+    max-width:360px;
+    text-align:center;
+    box-shadow: 0 20px 60px rgba(224,30,79,0.4);
+    animation: pop-in 0.4s cubic-bezier(.34,1.56,.64,1);
+    position:relative;
+    overflow:hidden;
+  }
+
+  @keyframes pop-in{
+    from{ transform:scale(0.5); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+  }
+
+  .modal-pandas{
+    font-size:48px;
+    margin-bottom:10px;
+  }
+
+  .modal h2{
+    color:var(--red-deep);
+    margin:0 0 10px 0;
+    font-size:24px;
+  }
+
+  .modal p{
+    color:#7a3350;
+    font-size:15px;
+    line-height:1.5;
+    margin:0 0 20px 0;
+  }
+
+  .modal button{
+    background: linear-gradient(135deg, var(--pink-deep), var(--red));
+    color:white;
+    box-shadow: 0 8px 20px rgba(255,77,109,0.4);
+  }
+
+  .confetti-piece{
+    position:absolute;
+    top:-20px;
+    font-size:20px;
+    pointer-events:none;
+    animation: confetti-fall 1.8s ease-in forwards;
+  }
+
+  @keyframes confetti-fall{
+    to{ transform: translateY(340px) rotate(540deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Do you still love your sister? 🐼💕</h1>
+  <p class="subtitle">(there's really only one correct answer here)</p>
+
+  <div class="pandas">
+    <span class="panda small">🐼</span>
+    <span class="heart-between">💗</span>
+    <span class="panda">🐼</span>
+  </div>
+
+  <div class="button-area">
+    <button id="yes-btn" onclick="showModal()">Yes 🥰</button>
+    <button id="no-btn">No</button>
+  </div>
+
+  <p class="note">psst... the no button is a little shy, it doesn't like being clicked</p>
+</div>
+
+<div class="modal-overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-pandas">🐼🐼💞</div>
+    <h2>Yay!! I knew it 🥹</h2>
+    <p>Sibling love wins again. Now go easy on each other, okay? 🐾</p>
+    <button onclick="closeModal()">Aww, close this</button>
+  </div>
+</div>
+
+<script>
+  // Floating hearts background
+  const hearts = ['💗','💕','💖','🩷'];
+  for(let i=0;i<14;i++){
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.animationDuration = (6 + Math.random()*6) + 's';
+    h.style.animationDelay = (Math.random()*6) + 's';
+    h.style.fontSize = (16 + Math.random()*18) + 'px';
+    document.body.appendChild(h);
+  }
+
+  // Runaway No button
+  const noBtn = document.getElementById('no-btn');
+
+  function placeButtonInitially(){
+    const rect = document.querySelector('.button-area').getBoundingClientRect();
+    noBtn.style.top = rect.top + 'px';
+    noBtn.style.left = (rect.left + rect.width/2 + 40) + 'px';
+  }
+  window.addEventListener('load', placeButtonInitially);
+
+  function moveNoButton(){
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+    const margin = 20;
+    const maxX = window.innerWidth - btnW - margin;
+    const maxY = window.innerHeight - btnH - margin;
+    const newX = margin + Math.random() * (maxX - margin);
+    const newY = margin + Math.random() * (maxY - margin);
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+  }
+
+  noBtn.addEventListener('mouseenter', moveNoButton);
+  noBtn.addEventListener('touchstart', function(e){
+    e.preventDefault();
+    moveNoButton();
+  }, {passive:false});
+  noBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    moveNoButton();
+  });
+
+  // Yes modal + confetti
+  function showModal(){
+    document.getElementById('overlay').classList.add('show');
+    launchConfetti();
+  }
+  function closeModal(){
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  function launchConfetti(){
+    const modal = document.getElementById('modal');
+    const pieces = ['🐼','💗','💕','🎉','🩷'];
+    for(let i=0;i<24;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.textContent = pieces[Math.floor(Math.random()*pieces.length)];
+      c.style.left = Math.random()*100 + '%';
+      c.style.animationDelay = (Math.random()*0.5) + 's';
+      c.style.fontSize = (14 + Math.random()*14) + 'px';
+      modal.appendChild(c);
+      setTimeout(()=> c.remove(), 2200);
+    }
+  }
+</script>
+
+</body>
+</html>
